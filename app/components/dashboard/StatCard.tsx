@@ -4,6 +4,7 @@ interface StatCardProps {
     icon: React.ReactNode;
     color?: "indigo" | "emerald" | "amber" | "rose" | "violet";
     sub?: string;
+    href?: string;
 }
 
 const COLOR_MAP = {
@@ -14,8 +15,8 @@ const COLOR_MAP = {
     violet: "bg-violet-50 text-violet-600",
 };
 
-export default function StatCard({ label, value, icon, color = "indigo", sub }: StatCardProps) {
-    return (
+export default function StatCard({ label, value, icon, color = "indigo", sub, href }: StatCardProps) {
+    const content = (
         <div className="bg-white rounded-2xl border border-border p-5 flex items-start gap-4 hover:shadow-md hover:shadow-black/5 transition-shadow duration-200">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${COLOR_MAP[color]}`}>
                 {icon}
@@ -27,4 +28,16 @@ export default function StatCard({ label, value, icon, color = "indigo", sub }: 
             </div>
         </div>
     );
+
+    if (href) {
+        // Lazy load Link to avoid SSR issues in some contexts
+        const Link = require("next/link").default;
+        return (
+            <Link href={href} className="block">
+                {content}
+            </Link>
+        );
+    }
+
+    return content;
 }

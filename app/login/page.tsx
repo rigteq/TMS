@@ -81,8 +81,6 @@ export default function LoginPage() {
             } else {
                 router.push("/dashboard");
             }
-
-            router.refresh();
         } catch (err) {
             console.error("Login error:", err);
             setErrors({ general: "An unexpected error occurred. Please try again." });

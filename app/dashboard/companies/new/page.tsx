@@ -26,7 +26,6 @@ export default function NewCompanyPage() {
 
         if (result?.error) { setError(result.error); setLoading(false); return; }
         router.push("/dashboard/companies");
-        router.refresh();
     };
 
     const inputCls = "w-full px-4 py-2.5 text-sm border border-border rounded-xl outline-none focus:border-primary focus:ring-2 focus:ring-primary-light transition-all bg-white";

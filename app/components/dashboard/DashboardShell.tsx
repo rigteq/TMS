@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -8,7 +8,9 @@ import {
     UserCog, LogOut, Menu, X, ChevronRight, Briefcase, ClipboardList,
     Shield, Settings, PanelLeft, CalendarDays
 } from "lucide-react";
-import { signOut } from "@/app/actions/auth";
+import { createClient } from "@/lib/supabase/client";
+import Dropdown from "./Dropdown";
+import LogoutButton from "./LogoutButton";
 
 interface NavItem {
     label: string;
@@ -238,11 +240,9 @@ export default function DashboardShell({
                         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                             <UserCog className="w-4 h-4 text-primary" />
                         </div>
-                        <form action={signOut}>
-                            <button type="submit" title="Sign out" className="p-1.5 rounded-lg text-muted-light hover:text-red-500 hover:bg-red-50 transition-colors">
-                                <LogOut className="w-4 h-4" />
-                            </button>
-                        </form>
+                            <div className="mt-1">
+                                <LogoutButton />
+                            </div>
                     </div>
                 ) : (
                     <>
@@ -256,11 +256,9 @@ export default function DashboardShell({
                                     {badge.label}
                                 </span>
                             </div>
-                            <form action={signOut}>
-                                <button type="submit" title="Sign out" className="p-1.5 rounded-lg text-muted-light hover:text-red-500 hover:bg-red-50 transition-colors">
-                                    <LogOut className="w-4 h-4" />
-                                </button>
-                            </form>
+                                    <div>
+                                        <LogoutButton compact />
+                                    </div>
                         </div>
                         <p className="text-[10px] text-muted-light text-center mt-2 truncate px-2">{userEmail}</p>
                     </>

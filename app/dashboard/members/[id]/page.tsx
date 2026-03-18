@@ -45,7 +45,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
                 </Link>
                 <PageHeader
                     title={member.name}
-                    action={canManage && member.id !== user.id ? (
+                    action={canManage && member.id !== user.id && !(myRole === "admin" && memberRole === "superadmin") ? (
                         <Link href={`/dashboard/members/${id}/edit`}
                             className="inline-flex items-center gap-1.5 text-sm font-medium text-muted border border-border px-3 py-2 rounded-xl hover:bg-surface transition-colors">
                             <Edit className="w-3.5 h-3.5" /> Edit

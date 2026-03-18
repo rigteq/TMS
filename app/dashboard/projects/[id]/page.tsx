@@ -2,6 +2,7 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/app/components/dashboard/PageHeader";
+import DeleteProjectButton from "@/app/components/dashboard/DeleteProjectButton";
 import Badge from "@/app/components/dashboard/Badge";
 import { CheckSquare, Plus, Calendar, ArrowLeft, Edit, Users } from "lucide-react";
 
@@ -56,6 +57,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-primary px-4 py-2 rounded-xl hover:bg-primary-hover transition-colors shadow-sm">
                                 <Plus className="w-4 h-4" /> Add Task
                             </Link>
+                            <DeleteProjectButton projectId={id} />
                         </div>
                     ) : undefined}
                 />

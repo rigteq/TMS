@@ -139,7 +139,6 @@ export default function RegisterPage() {
 
             // ── 4. Redirect to dashboard ──────────────────────────
             router.push("/dashboard/admin");
-            router.refresh();
         } catch (err) {
             console.error("Registration error:", err);
             setErrors({ general: "An unexpected error occurred. Please try again." });

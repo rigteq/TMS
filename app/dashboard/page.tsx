@@ -70,13 +70,13 @@ export default async function DashboardPage() {
 
             {/* Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatCard label="Total Projects" value={projects.length} icon={<FolderKanban className="w-5 h-5" />} color="indigo" sub={`${activeProjects} active`} />
-                <StatCard label="Total Tasks" value={tasks.length} icon={<CheckSquare className="w-5 h-5" />} color="violet" sub={`${completedTasks} completed`} />
-                <StatCard label="In Progress" value={inProgressTasks} icon={<Clock className="w-5 h-5" />} color="amber" />
+                <StatCard href="/dashboard/projects" label="Total Projects" value={projects.length} icon={<FolderKanban className="w-5 h-5" />} color="indigo" sub={`${activeProjects} active`} />
+                <StatCard href="/dashboard/tasks" label="Total Tasks" value={tasks.length} icon={<CheckSquare className="w-5 h-5" />} color="violet" sub={`${completedTasks} completed`} />
+                <StatCard href="/dashboard/tasks?filter=in_progress" label="In Progress" value={inProgressTasks} icon={<Clock className="w-5 h-5" />} color="amber" />
                 {(role === "superadmin" || role === "admin") ? (
-                    <StatCard label="Team Members" value={members.length} icon={<Users className="w-5 h-5" />} color="emerald" />
+                    <StatCard href="/dashboard/members" label="Team Members" value={members.length} icon={<Users className="w-5 h-5" />} color="emerald" />
                 ) : (
-                    <StatCard label="My Tasks" value={myTasks.length} icon={<AlertCircle className="w-5 h-5" />} color="rose" />
+                    <StatCard href="/dashboard/my-tasks" label="My Tasks" value={myTasks.length} icon={<AlertCircle className="w-5 h-5" />} color="rose" />
                 )}
             </div>
 
